@@ -290,7 +290,7 @@
   スケジュールの遅延：急に学習時間が取れなくなったり、Railsのキャッチアップに時間がかかったりすることが考えられます。そのため、期間にバッファを持たせ、タスクを細かく分けて、タイマーを使いながら進めます。
 
 ### 11. 画面遷移図
-[Figma](https://www.figma.com/design/9Ded7lSQcZVvYJpxrLGOyJ/%E7%84%A1%E9%A1%8C?node-id=6-515)
+- [Figma](https://www.figma.com/design/9Ded7lSQcZVvYJpxrLGOyJ/%E7%84%A1%E9%A1%8C?node-id=6-515)
 
 ### 12. ER図
 - [ER図（dbdiagram.io）](https://dbdiagram.io/d/卒業制作-6b1516b3ef7ee3192892d2cd)
