@@ -1,1 +1,13 @@
 @import "tailwindcss";
+
+/* デザインC案（ivory）の色とフォント。--color-xxx → bg-xxx / text-xxx、--font-xxx → font-xxx のクラスで使える */
+@theme {
+  --color-bg: #FAF8F4;       /* 背景 */
+  --color-ink: #1C1B19;      /* 本文の文字 */
+  --color-sub: #7A756C;      /* 補足の文字 */
+  --color-accent: #9C8160;   /* アクセント */
+  --color-line: #E3DED5;     /* 区切り線 */
+
+  --font-sans: "Noto Sans JP", sans-serif;   /* 本文（ページ全体の標準フォント） */
+  --font-logo: "Cormorant Garamond", serif;  /* ロゴ */
+}
