@@ -96,21 +96,40 @@ test:
 # Read https://guides.rubyonrails.org/configuring.html#configuring-a-database
 # for a full overview on how database connection configuration can be specified.
 #
+# 本番環境
+# 接続先は Neon（無料の PostgreSQL）。Neon で用意するDBは1つだけなので、
+# 下の primary / cache / queue / cable は全部 同じDB（DATABASE_URL）を指している。
 production:
+  # メインDB（アプリのテーブル：users など）
   primary: &primary_production
     <<: *default
-    database: myapp_production
-    username: myapp
-    password: <%= ENV["MYAPP_DATABASE_PASSWORD"] %>
+    url: <%= ENV["DATABASE_URL"] %>
+
+  # ---------------------------------------------------------------------------
+  # 以下の cache / queue / cable は Rails 8 が最初から入れる「DBで動かす仕組み」用の設定。
+  # 【MVPでは使わない】メール・通知・リアルタイム更新を MVP で行わないため。
+  # 【それでも設定を残している理由】
+  #   config/environments/production.rb・config/cache.yml・config/cable.yml が
+  #   まだこの3つの名前（cache / queue / cable）を参照している。
+  #   ここだけ消す（コメントアウトする）と、本番の起動時に
+  #   「cache というDBの設定がない」エラーになってアプリが起動しなくなる。
+  # 【注意】テーブルは db/cache_schema.rb などに定義されていて、マイグレーションファイルが無い。
+  #   そのため db:migrate では作られない（今は使っていないので問題は起きない）。
+  # 【今後】別のissueで、メモリキャッシュ（:memory_store）・:async への切り替えとあわせて、
+  #   この3つの設定を削除して primary だけにする予定。
+  # ---------------------------------------------------------------------------
+
+  # キャッシュ用（Solid Cache）：計算結果などを一時的に保存する。Redis の代わり
   cache:
     <<: *primary_production
-    database: myapp_production_cache
     migrations_paths: db/cache_migrate
+
+  # ジョブ用（Solid Queue）：メール送信などを裏で実行する（バックグラウンドジョブ）
   queue:
     <<: *primary_production
-    database: myapp_production_queue
     migrations_paths: db/queue_migrate
+
+  # リアルタイム通信用（Solid Cable）：WebSocket で画面をリアルタイムに更新する
   cable:
     <<: *primary_production
-    database: myapp_production_cable
     migrations_paths: db/cable_migrate
