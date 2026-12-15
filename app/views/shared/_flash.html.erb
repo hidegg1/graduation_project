@@ -1,0 +1,6 @@
+<%# Deviseは成功時にnotice、失敗時にalertを使うため、alertだけ赤くする %>
+<% flash.each do |type, message| %>
+  <div class="mb-4 rounded px-4 py-3 text-sm <%= type == "alert" ? "bg-red-50 text-red-700" : "border border-line bg-white text-ink" %>">
+    <%= message %>
+  </div>
+<% end %>
