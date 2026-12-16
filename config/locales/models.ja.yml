@@ -1,0 +1,9 @@
+# モデル名・カラム名の日本語訳
+# f.label のラベルと、バリデーションのエラーメッセージ（「メールアドレスを入力してください」など）に使われる。
+# devise-i18n の訳（Eメール など）と同じキーを書くと、こちらが優先される。
+ja:
+  activerecord:
+    attributes:
+      user:
+        email: メールアドレス
+        password_confirmation: パスワード（確認）
