@@ -1,6 +1,12 @@
-<%# 未ログイン用のヘッダー。ログイン中用はNo.7でuser_signed_in?の分岐を足して作る %>
+<%# ログイン状態でヘッダーを切り替える（未ログイン用：ロゴのみ／ログイン中用：ロゴ＋ログアウト） %>
 <header class="sticky top-0 z-10 border-b border-line bg-bg">
-  <div class="mx-auto flex h-14 max-w-md items-center px-5">
-    <%= link_to "APP NAME", root_path, class: "font-logo text-xl tracking-[0.2em] text-ink" %>
+  <div class="mx-auto flex h-14 max-w-md items-center justify-between px-5">
+    <% if user_signed_in? %>
+      <%= link_to "APP NAME", routine_path, class: "font-logo text-xl tracking-[0.2em] text-ink" %>
+      <%# ログアウトはDELETEのため、link_toではなくbutton_to（JSが動かなくてもフォームとして送れる） %>
+      <%= button_to "ログアウト", destroy_user_session_path, method: :delete, class: "cursor-pointer text-[13px] text-sub" %>
+    <% else %>
+      <%= link_to "APP NAME", root_path, class: "font-logo text-xl tracking-[0.2em] text-ink" %>
+    <% end %>
   </div>
 </header>
