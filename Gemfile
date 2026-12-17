@@ -62,6 +62,11 @@ group :development, :test do
 
   # Omakase Ruby styling [https://github.com/rails/rubocop-rails-omakase/]
   gem "rubocop-rails-omakase", require: false
+
+  # Rubyテスト実施フレームワーク
+  gem 'rspec-rails'
+  # テストデータのテンプレート作成
+  gem 'factory_bot_rails'
 end
 
 group :development do
