@@ -14,5 +14,4 @@ Rails.application.routes.draw do
   root "tops#index"
 
   resource :routine, only: :show
-
 end

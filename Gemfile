@@ -64,11 +64,11 @@ group :development, :test do
   gem "rubocop-rails-omakase", require: false
 
   # Rubyテスト実施フレームワーク
-  gem 'rspec-rails'
+  gem "rspec-rails"
   # テストデータのテンプレート作成
-  gem 'factory_bot_rails'
+  gem "factory_bot_rails"
   # テストコードの静的解析
-  gem 'rubocop-rspec', require: false
+  gem "rubocop-rspec", require: false
 end
 
 group :development do

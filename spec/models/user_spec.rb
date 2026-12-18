@@ -21,7 +21,7 @@ RSpec.describe User, type: :model do
       expect(user).to be_invalid
       expect(user.errors.of_kind?(:password, :blank)).to be true
     end
-    
+
     # 異常系：メールアドレスの重複
     it 'メールアドレスが重複している場合は無効であること' do
       FactoryBot.create(:user, email: 'test@example.com')
