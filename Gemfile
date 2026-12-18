@@ -67,6 +67,8 @@ group :development, :test do
   gem 'rspec-rails'
   # テストデータのテンプレート作成
   gem 'factory_bot_rails'
+  # テストコードの静的解析
+  gem 'rubocop-rspec', require: false
 end
 
 group :development do
