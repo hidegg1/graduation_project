@@ -1,8 +1,17 @@
 # Omakase Ruby styling for Rails
 inherit_gem: { rubocop-rails-omakase: rubocop.yml }
 
-# Overwrite or add rules to create your own house style
-#
-# # Use `[a, [b, c]]` not `[ a, [ b, c ] ]`
-# Layout/SpaceInsideArrayLiteralBrackets:
-#   Enabled: false
+plugins:
+  - rubocop-rspec
+
+# 1つのitで複数のexpectを許可（「無効であること」と「その理由」をセットで確認するため）
+RSpec/MultipleExpectations:
+  Max: 3
+
+# 1つのitの行数の上限（標準の5行では、データ準備を含むテストが書きにくいため）
+RSpec/ExampleLength:
+  Max: 15
+
+# describe/contextの入れ子の深さ（標準は3）
+RSpec/NestedGroups:
+  Max: 4
