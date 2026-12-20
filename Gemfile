@@ -70,6 +70,8 @@ group :development, :test do
   gem "factory_bot_rails"
   # テストコードの静的解析
   gem "rubocop-rspec", require: false
+  # カバレッジツール
+  gem "simplecov", require: false
 end
 
 group :development do
