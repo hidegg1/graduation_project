@@ -7,3 +7,8 @@ ja:
       user:
         email: メールアドレス
         password_confirmation: パスワード（確認）
+      category:
+        name: 種類
+      care_purpose:                 
+        name: 使う目的
+
