@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html>
+<html lang="ja">
   <head>
     <title><%= content_for(:title) || "Myapp" %></title>
     <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -18,12 +18,23 @@
     <link rel="icon" href="/icon.svg" type="image/svg+xml">
     <link rel="apple-touch-icon" href="/icon.png">
 
+    <%# Googleフォント（本文：Noto Sans JP、ロゴ：Cormorant Garamond） %>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500&family=Noto+Sans+JP:wght@400;600;700&display=swap" rel="stylesheet">
+
     <%# Tailwindでビルドしたapp/assets/builds/application.cssだけを読み込む（読み込み不用なビルド前の元ファイル読み込まない為） %>
     <%= stylesheet_link_tag "application", "data-turbo-track": "reload" %>
     <%= javascript_include_tag "application", "data-turbo-track": "reload", type: "module" %>
   </head>
 
-  <body>
-    <%= yield %>
+  <body class="bg-bg font-sans text-ink">
+    <%= render "shared/header" %>
+
+    <%# max-w-md + mx-autoで、PCでもスマホ幅のまま中央に表示する %>
+    <main class="mx-auto max-w-md px-5 py-6">
+      <%= render "shared/flash" %>
+      <%= yield %>
+    </main>
   </body>
 </html>

@@ -1,0 +1,35 @@
+<section class="pt-2">
+  <h1 class="text-[22px] leading-normal font-bold">ログイン</h1>
+</section>
+
+<%# ログインの失敗（メールアドレスかパスワードの誤り）は、resource.errorsではなくフラッシュで出る %>
+<%= form_for(resource, as: resource_name, url: session_path(resource_name), html: { class: "mt-8" }) do |f| %>
+  <div>
+    <%= f.label :email, class: "block text-[13px] font-semibold" %>
+    <%# placeholderの色（#ABA59A）は@themeに無いので、今は任意の値で指定 %>
+    <%= f.email_field :email, autofocus: true, autocomplete: "email",
+          placeholder: "name@example.com",
+          class: "mt-2 block h-12 w-full rounded-xs border bg-bg px-4 text-[15px] placeholder:text-[#ABA59A]" %>
+  </div>
+
+  <div class="mt-7">
+    <%= f.label :password, class: "block text-[13px] font-semibold" %>
+    <%= f.password_field :password, autocomplete: "current-password",
+          placeholder: "パスワード",
+          class: "mt-2 block h-12 w-full rounded-xs border bg-bg px-4 text-[15px] placeholder:text-[#ABA59A]" %>
+  </div>
+
+  <%# 毎日使うアプリなので、初期状態でチェックを入れておく（外せばブラウザを閉じたときにログアウトする） %>
+  <div class="mt-5 flex items-center gap-2">
+    <%= f.check_box :remember_me, checked: true, class: "size-4 cursor-pointer accent-ink" %>
+    <%= f.label :remember_me, class: "cursor-pointer text-[13px] text-sub" %>
+  </div>
+
+  <%= f.submit "ログイン",
+        class: "mt-7 block h-13 w-full cursor-pointer rounded-xs bg-ink text-[15px] font-bold tracking-wider text-bg" %>
+<% end %>
+
+<p class="mt-6 text-center">
+  <%= link_to "新規登録はこちら", new_user_registration_path,
+        class: "text-[13px] text-sub underline decoration-[0.5px] underline-offset-4" %>
+</p>

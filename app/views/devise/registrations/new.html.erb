@@ -1,0 +1,39 @@
+<section class="pt-2">
+  <h1 class="text-[22px] leading-normal font-bold">ユーザー登録</h1>
+  <p class="mt-3 text-sm text-sub">メールアドレスとパスワードで登録します。</p>
+</section>
+
+<%= form_for(resource, as: resource_name, url: registration_path(resource_name), html: { class: "mt-8" }) do |f| %>
+  <%= render "devise/shared/error_messages", resource: resource %>
+
+  <div>
+    <%= f.label :email, class: "block text-[13px] font-semibold" %>
+    <%# placeholderの色（#ABA59A）は@themeに無いので、今は任意の値で指定 %>
+    <%= f.email_field :email, autofocus: true, autocomplete: "email",
+          placeholder: "name@example.com",
+          class: "mt-2 block h-12 w-full rounded-xs border bg-bg px-4 text-[15px] placeholder:text-[#ABA59A]" %>
+  </div>
+
+  <div class="field">
+    <p><%= f.label :password, class: "block text-[13px] font-semibold" %></p>
+    <p><%= f.password_field :password, autocomplete: "new-password",
+        placeholder: "#{@minimum_password_length}文字以上",
+        class: "mt-2 block h-12 w-full rounded-xs border bg-bg px-4 text-[15px] placeholder:text-[#ABA59A]" %>
+    </p>
+  </div>
+
+  <div class="field">
+    <p><%= f.label :password_confirmation, class: "block text-[13px] font-semibold" %></p>
+    <p><%= f.password_field :password_confirmation, autocomplete: "new-password",
+        class: "mt-2 block h-12 w-full rounded-xs border bg-bg px-4 text-[15px] placeholder:text-[#ABA59A]" %>
+    </p>
+  </div>
+
+  <%= f.submit "登録する",
+        class: "mt-7 block h-13 w-full cursor-pointer rounded-xs bg-ink text-[15px] font-bold tracking-wider text-bg" %>
+<% end %>
+
+<p class="mt-6 text-center">
+  <%= link_to "ログインはこちら", new_user_session_path,
+        class: "text-[13px] text-sub underline decoration-[0.5px] underline-offset-4" %>
+</p>
