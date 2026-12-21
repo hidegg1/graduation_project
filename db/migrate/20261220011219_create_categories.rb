@@ -11,7 +11,7 @@ class CreateCategories < ActiveRecord::Migration[8.1]
     t.datetime "created_at", null: false, comment: "作成日時"
     t.datetime "updated_at", null: false, comment: "更新日時"
     # 同じ名前の種類が2つあると選ぶときに迷うため、name をユニークにする
-    t.index ["name"], name: "index_categories_on_name", unique: true
+    t.index [ "name" ], name: "index_categories_on_name", unique: true
   end
   end
 end

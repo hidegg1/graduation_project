@@ -5,7 +5,7 @@ class CreateCarePurposes < ActiveRecord::Migration[8.1]
       t.datetime "created_at", null: false, comment: "作成日時"
       t.datetime "updated_at", null: false, comment: "更新日時"
       # 同じ名前の使う目的が2つあると選ぶときに迷うため、name をユニークにする
-      t.index ["name"], name: "index_care_purposes_on_name", unique: true
+      t.index [ "name" ], name: "index_care_purposes_on_name", unique: true
     end
   end
 end
