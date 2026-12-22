@@ -1,4 +1,6 @@
 class CarePurpose < ApplicationRecord
-  # 使う目的の名前：必須・重複不可（DBにもユニークインデックスあり）
+  has_many :product_care_purposes, dependent: :restrict_with_error
+  has_many :products, through: :product_care_purposes
+
   validates :name, presence: true, uniqueness: true
 end

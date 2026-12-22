@@ -1,4 +1,6 @@
 class Category < ApplicationRecord
+  has_many :products, dependent: :restrict_with_error
+
   # 種類の名前：必須・重複不可（DBにもユニークインデックスあり）
   validates :name, presence: true, uniqueness: true
 
