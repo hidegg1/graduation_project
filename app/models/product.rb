@@ -10,8 +10,7 @@ class Product < ApplicationRecord
   before_validation :clear_unused_usage_fields
 
   validates :name, presence: true
-  # 使う目的は1つ以上
-  validates :care_purposes, presence: true
+  # 使う目的（care_purposes）は任意なので、バリデーションを書かない（理由：02_design/決定記録_使う目的の任意化.md）
   validates :weekly_count, presence: true, if: :weekly?
   validates :weekly_count, numericality: { only_integer: true, in: 1..6 }, allow_nil: true
   validate :morning_or_night_selected, if: :daily?

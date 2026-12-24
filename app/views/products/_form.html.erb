@@ -74,11 +74,11 @@
           class: "mt-3 block h-12 w-full rounded-xs border bg-bg px-4 text-[15px]" %>
   </div>
 
-  <%# 肌の悩み：複数選べる。collection_check_boxes は、チェックを全部外したときのために空の値（""）も一緒に送る %>
+  <%# 使う目的（任意）：複数選べる。何も選ばなくても登録できる
+      collection_check_boxes は、チェックを全部外したときのために空の値（""）も一緒に送る（編集で全部外すと、つながりが消える） %>
   <fieldset>
-    <legend class="flex items-baseline gap-2">
-      <span class="text-[13px] font-semibold"><%= Product.human_attribute_name(:care_purposes) %></span>
-      <span class="text-[10px] font-medium text-sub">必須</span>
+    <legend class="text-[13px] font-semibold">
+      <%= Product.human_attribute_name(:care_purposes) %>（任意）
     </legend>
     <div class="mt-3 flex flex-wrap gap-2">
       <%= f.collection_check_boxes :care_purpose_ids, care_purposes, :id, :name do |b| %>
