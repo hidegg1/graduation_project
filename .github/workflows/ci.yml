@@ -82,6 +82,20 @@ jobs:
         with:
           bundler-cache: true
 
+      # CSS と JS のビルドに使う Node を、.node-version の版にそろえる
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version-file: .node-version
+          cache: yarn
+
+      # app/assets/builds は Git に入れていないので、テストの前に CSS と JS をビルドする
+      # （ないと、画面を描画するテストが Propshaft::MissingAssetError になる）
+      - name: Build assets
+        env:
+          RAILS_ENV: test
+        run: bin/rails assets:precompile
+
       - name: Run tests
         env:
           RAILS_ENV: test
