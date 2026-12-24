@@ -14,18 +14,20 @@
 
 /* アプリ全体の要素に当てる共通スタイル */
 @layer base {
-  /* 対象は文字を入力する欄だけ。ボタン・チェックボックス・ラジオボタンは枠線で見分けられないので除く
+  /* 対象は文字を入力する欄とセレクトボックスだけ。ボタン・チェックボックス・ラジオボタンは枠線で見分けられないので除く
      （outlineを消すとフォーカスが見えなくなるため） */
 
   /* 通常時の枠線の色。ビュー側で border-line を書くと utilities が勝ち、下のフォーカス時の色が効かなくなるので、ここで指定する */
   input:not([type="submit"], [type="checkbox"], [type="radio"]),
-  textarea {
+  textarea,
+  select {
     @apply border-line;
   }
 
   /* フォーカスしたとき、ブラウザ標準の青い枠の代わりに、枠線を本文の色（ink）にする */
   input:not([type="submit"], [type="checkbox"], [type="radio"]):focus-visible,
-  textarea:focus-visible {
+  textarea:focus-visible,
+  select:focus-visible {
     @apply border-ink outline-none;
   }
 }

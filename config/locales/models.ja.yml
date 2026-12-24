@@ -2,7 +2,15 @@
 # f.label のラベルと、バリデーションのエラーメッセージ（「メールアドレスを入力してください」など）に使われる。
 # devise-i18n の訳（Eメール など）と同じキーを書くと、こちらが優先される。
 ja:
+  # enum の選択肢の表示名。キーは UsagePattern::VALUES（app/models/concerns/usage_pattern.rb）と揃える
+  enums:
+    usage_pattern:
+      daily: 毎日
+      weekly: 週◯回
+      by_skin: 肌の調子に合わせて
   activerecord:
+    models:
+      product: 商品
     attributes:
       user:
         email: メールアドレス
@@ -11,4 +19,18 @@ ja:
         name: 種類
       care_purpose:                 
         name: 使う目的
-
+      # 商品：ラベルと「〇〇を入力してください」などのエラーメッセージに使う
+      # belongs_to / has_many のエラーは関連名（category・care_purposes）のキーで出るので、両方書く
+      product:
+        name: 商品名
+        category: 種類
+        category_id: 種類
+        usage_pattern: 使い方
+        use_morning: 朝
+        use_night: 夜
+        weekly_count: 週の回数
+        care_purposes: 使う目的
+        ingredients: 成分
+        memo: メモ
+        reference_url: 参考にした投稿のURL
+        started_on: 使い始めた日
