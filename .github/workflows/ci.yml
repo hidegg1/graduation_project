@@ -22,9 +22,16 @@ jobs:
       - name: Scan for common Rails security vulnerabilities using static analysis
         run: bin/brakeman --no-pager
       
+      # gem の脆弱性は、コードを変えていなくても見つかるので、CI は止めずに警告だけ出す
       - name: Scan for known security vulnerabilities in gems used
+        id: gem_audit
+        continue-on-error: true
         run: bin/bundler-audit
-      
+
+      - name: Warn about vulnerable gems
+        if: steps.gem_audit.outcome == 'failure'
+        run: echo "::warning::gem の脆弱性チェックが失敗しました。bundler-audit のログを確認してください"
+
   lint:
     runs-on: ubuntu-latest
     env:
