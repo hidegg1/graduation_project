@@ -8,6 +8,7 @@ export default class extends Controller {
     this.switchFields()
   }
 
+  // 使い方に合わせた使う時間、使う回数の表示、非表示切り替え
   switchFields() {
     const pattern = this.usagePatternTarget.value
 
@@ -25,6 +26,7 @@ export default class extends Controller {
     this.useNightTarget.checked = defaults.useNight === "true"
     this.usagePatternTarget.value = defaults.usagePattern
     this.weeklyCountSelectTarget.value = defaults.weeklyCount ?? ""
+    // 使い方の入力値も変わる為、使い方による切り替え表示もチェック
     this.switchFields()
   }
 }
