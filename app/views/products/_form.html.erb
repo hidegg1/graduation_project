@@ -20,14 +20,24 @@
           class: "mt-3 block h-12 w-full rounded-xs border bg-bg px-4 text-[15px] placeholder:text-[#ABA59A]" %>
   </div>
 
-  <%# 種類 %>
+  <%# 種類：選択肢ごとに、使い方の初期値を data 属性で持たせる
+      初期値を入れる action は新規登録のときだけ付ける（編集で、登録済みの使い方を上書きしないため） %>
   <div>
     <div class="flex items-baseline gap-2">
       <%= f.label :category_id, class: "text-[13px] font-semibold" %>
       <span class="text-[10px] font-medium text-sub">必須</span>
     </div>
-    <%= f.collection_select :category_id, categories, :id, :name, { prompt: true },
-          class: "mt-3 block h-12 w-full rounded-xs border bg-bg px-4 text-[15px]" %>
+    <%= f.select :category_id,
+          categories.map { |category|
+            [ category.name, category.id,
+              { data: { usage_pattern: category.default_usage_pattern,
+                        use_morning: category.default_use_morning,
+                        use_night: category.default_use_night,
+                        weekly_count: category.default_weekly_count } } ]
+          },
+          { prompt: true },
+          class: "mt-3 block h-12 w-full rounded-xs border bg-bg px-4 text-[15px]",
+          data: { action: ("change->usage-fields#applyDefaults" if product.new_record?) } %>
   </div>
 
   <%# 使い方 %>
@@ -53,7 +63,8 @@
     <div class="mt-3 flex gap-2">
       <% %i[use_morning use_night].each do |attribute| %>
         <%= f.label attribute, class: "cursor-pointer" do %>
-          <%= f.check_box attribute, class: "peer sr-only" %>
+          <%= f.check_box attribute, class: "peer sr-only",
+                data: { usage_fields_target: attribute.to_s.camelize(:lower) } %>
           <span class="block rounded-full border border-line px-4 py-2 text-[13px] peer-checked:border-ink peer-checked:bg-ink peer-checked:font-medium peer-checked:text-bg peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-ink">
             <%= Product.human_attribute_name(attribute) %>
           </span>
@@ -71,7 +82,8 @@
     <%= f.select :weekly_count,
           (1..6).map { |count| [ "#{count}回", count ] },
           { include_blank: "選択してください" },
-          class: "mt-3 block h-12 w-full rounded-xs border bg-bg px-4 text-[15px]" %>
+          class: "mt-3 block h-12 w-full rounded-xs border bg-bg px-4 text-[15px]",
+          data: { usage_fields_target: "weeklyCountSelect" } %>
   </div>
 
   <%# 使う目的（任意）：複数選べる。何も選ばなくても登録できる
