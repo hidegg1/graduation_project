@@ -91,7 +91,7 @@ jobs:
 
       # CSS と JS のビルドに使う Node を、.node-version の版にそろえる
       - name: Set up Node
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v7
         with:
           node-version-file: .node-version
           cache: yarn
