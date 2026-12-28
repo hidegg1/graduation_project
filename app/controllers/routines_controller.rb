@@ -3,5 +3,11 @@ class RoutinesController < ApplicationController
   before_action :authenticate_user!
 
   def show
+    products = current_user.products.includes(:category, :care_purposes)
+
+    @morning_products   = products.morning.load
+    @night_products     = products.night.load
+    @weekly_products    = products.weekly.load
+    @skin_condition_products = products.by_skin.load
   end
 end
