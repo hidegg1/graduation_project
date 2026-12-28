@@ -6,6 +6,9 @@ class Product < ApplicationRecord
   # categoryのdefault_usage_patternと共有して参照するenum
   enum :usage_pattern, UsagePattern::VALUES, validate: true
 
+  scope :morning, -> { daily.where(use_morning: true) }
+  scope :night,   -> { daily.where(use_night: true) }
+
   # 使い方に合わない欄の値を消してから、バリデーションと保存を行う
   before_validation :clear_unused_usage_fields
 
