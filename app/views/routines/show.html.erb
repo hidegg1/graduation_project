@@ -9,86 +9,113 @@
   <p class="font-logo text-[13px] font-medium tracking-[0.27em] text-accent">MORNING</p>
   <div class="flex items-baseline justify-between border-b border-ink pb-3">
     <h2 class="text-lg font-bold">朝</h2>
-    <%# TODO①: 商品数 %>
     <span class="text-[13px] text-sub"><%= @morning_products.size %>品</span>
   </div>
 
-  <%# TODO②: 0件なら _empty.html.erb、1件以上なら下の <ul> を表示 %>
-  <% if @morning_products._empty %>
-   <%= render "empty" %>
+  <% if @morning_products.empty? %>
+    <%= render "empty" %>
   <% else %>
-  <ul>
-    <%# TODO③: 商品の数だけ <li> を繰り返す %>
-    <%= @morning_products.each do |morning| %>
-    <li class="border-b border-line py-3 last:border-b-0">
-      <%# TODO④: 種類の名前 %>
-      <p class="text-[11px] text-sub">化粧水</p>
-      <%# TODO⑤: 商品名 %>
-      <p class="text-[15px] font-semibold break-words">サンプル商品</p>
-      <%# TODO⑥: 使う目的の数だけ <span> を繰り返す（0件なら <div> ごと出さない） %>
-      <div class="mt-1.5 flex flex-wrap gap-1.5">
-        <span class="rounded-full border border-ink px-2.5 py-0.5 text-[11px]">保湿</span>
-      </div>
-    </li>
-    <%end%>
-  </ul>
-  <%end%>
+    <ul>
+      <% @morning_products.each do |product| %>
+        <li class="border-b border-line py-3 last:border-b-0">
+          <p class="text-[11px] text-sub"><%= product.category.name %></p>
+          <p class="text-[15px] font-semibold break-words"><%= product.name %></p>
+          <% if product.care_purposes.any? %>
+            <div class="mt-1.5 flex flex-wrap gap-1.5">
+              <% product.care_purposes.each do |care_purpose| %>
+                <span class="rounded-full border border-ink px-2.5 py-0.5 text-[11px]"><%= care_purpose.name %></span>
+              <% end %>
+            </div>
+          <% end %>
+        </li>
+      <% end %>
+    </ul>
+  <% end %>
 </section>
 
-<%# 夜：TODOは朝と同じ %>
+<%# 夜 %>
 <section id="night" class="mt-10">
   <p class="font-logo text-[13px] font-medium tracking-[0.27em] text-accent">NIGHT</p>
   <div class="flex items-baseline justify-between border-b border-ink pb-3">
     <h2 class="text-lg font-bold">夜</h2>
-    <span class="text-[13px] text-sub">1品</span>
+    <span class="text-[13px] text-sub"><%= @night_products.size %>品</span>
   </div>
 
-  <ul>
-    <li class="border-b border-line py-3 last:border-b-0">
-      <p class="text-[11px] text-sub">乳液</p>
-      <p class="text-[15px] font-semibold break-words">サンプル商品</p>
-      <div class="mt-1.5 flex flex-wrap gap-1.5">
-        <span class="rounded-full border border-ink px-2.5 py-0.5 text-[11px]">乾燥</span>
-      </div>
-    </li>
-  </ul>
+  <% if @night_products.empty? %>
+    <%= render "empty" %>
+  <% else %>
+    <ul>
+      <% @night_products.each do |product| %>
+        <li class="border-b border-line py-3 last:border-b-0">
+          <p class="text-[11px] text-sub"><%= product.category.name %></p>
+          <p class="text-[15px] font-semibold break-words"><%= product.name %></p>
+          <% if product.care_purposes.any? %>
+            <div class="mt-1.5 flex flex-wrap gap-1.5">
+              <% product.care_purposes.each do |care_purpose| %>
+                <span class="rounded-full border border-ink px-2.5 py-0.5 text-[11px]"><%= care_purpose.name %></span>
+              <% end %>
+            </div>
+          <% end %>
+        </li>
+      <% end %>
+    </ul>
+  <% end %>
 </section>
 
-<%# 週◯回：TODOは朝と同じ %>
+<%# 週◯回：種類の横に、週の目安の回数も出す %>
 <section id="weekly" class="mt-10">
   <p class="font-logo text-[13px] font-medium tracking-[0.27em] text-accent">WEEKLY</p>
   <div class="flex items-baseline justify-between border-b border-ink pb-3">
     <h2 class="text-lg font-bold">週◯回</h2>
-    <span class="text-[13px] text-sub">1品</span>
+    <span class="text-[13px] text-sub"><%= @weekly_products.size %>品</span>
   </div>
 
-  <ul>
-    <li class="border-b border-line py-3 last:border-b-0">
-      <%# TODO⑦: 種類の名前と、週の目安の回数 %>
-      <p class="text-[11px] text-sub">パック ・ 目安 週2回</p>
-      <p class="text-[15px] font-semibold break-words">サンプル商品</p>
-      <div class="mt-1.5 flex flex-wrap gap-1.5">
-        <span class="rounded-full border border-ink px-2.5 py-0.5 text-[11px]">毛穴</span>
-      </div>
-    </li>
-  </ul>
+  <% if @weekly_products.empty? %>
+    <%= render "empty" %>
+  <% else %>
+    <ul>
+      <% @weekly_products.each do |product| %>
+        <li class="border-b border-line py-3 last:border-b-0">
+          <p class="text-[11px] text-sub"><%= product.category.name %> ・ 目安 週<%= product.weekly_count %>回</p>
+          <p class="text-[15px] font-semibold break-words"><%= product.name %></p>
+          <% if product.care_purposes.any? %>
+            <div class="mt-1.5 flex flex-wrap gap-1.5">
+              <% product.care_purposes.each do |care_purpose| %>
+                <span class="rounded-full border border-ink px-2.5 py-0.5 text-[11px]"><%= care_purpose.name %></span>
+              <% end %>
+            </div>
+          <% end %>
+        </li>
+      <% end %>
+    </ul>
+  <% end %>
 </section>
 
-<%# 肌の調子：TODOは朝と同じ %>
+<%# 肌の調子 %>
 <section id="condition" class="mt-10">
   <p class="font-logo text-[13px] font-medium tracking-[0.27em] text-accent">AS NEEDED</p>
   <div class="flex items-baseline justify-between border-b border-ink pb-3">
     <h2 class="text-lg font-bold">肌の調子</h2>
-    <span class="text-[13px] text-sub">1品</span>
+    <span class="text-[13px] text-sub"><%= @skin_condition_products.size %>品</span>
   </div>
 
-  <ul>
-    <li class="border-b border-line py-3 last:border-b-0">
-      <p class="text-[11px] text-sub">美容液</p>
-      <p class="text-[15px] font-semibold break-words">サンプル商品</p>
-      <div class="mt-1.5 flex flex-wrap gap-1.5">
-        <span class="rounded-full border border-ink px-2.5 py-0.5 text-[11px]">ニキビ</span>
-      </div>
-    </li>
-  </ul>
+  <% if @skin_condition_products.empty? %>
+    <%= render "empty" %>
+  <% else %>
+    <ul>
+      <% @skin_condition_products.each do |product| %>
+        <li class="border-b border-line py-3 last:border-b-0">
+          <p class="text-[11px] text-sub"><%= product.category.name %></p>
+          <p class="text-[15px] font-semibold break-words"><%= product.name %></p>
+          <% if product.care_purposes.any? %>
+            <div class="mt-1.5 flex flex-wrap gap-1.5">
+              <% product.care_purposes.each do |care_purpose| %>
+                <span class="rounded-full border border-ink px-2.5 py-0.5 text-[11px]"><%= care_purpose.name %></span>
+              <% end %>
+            </div>
+          <% end %>
+        </li>
+      <% end %>
+    </ul>
+  <% end %>
 </section>
