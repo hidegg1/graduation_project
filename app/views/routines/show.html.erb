@@ -1,9 +1,94 @@
-<%# 仮のルーティン画面（ログイン後の移動先を確かめるためのもの）。中身はルーティン画面のissueで作る %>
-<section class="pt-2">
-  <h1 class="text-[22px] leading-normal font-bold">ルーティン</h1>
-  <p class="mt-3 text-sm text-sub">ここにルーティン画面を作ります。</p>
-
-  <%# 商品登録画面（GET /products/new）へのリンク。配置はルーティン画面のissueで整える %>
+<div class="flex items-center justify-between pt-2">
+  <h1 class="text-2xl font-bold">今日のルーティン</h1>
   <%= link_to "＋ 商品を追加", new_product_path,
-        class: "mt-6 inline-flex h-9 items-center rounded-full bg-ink px-4 text-[13px] font-semibold text-bg" %>
+        class: "inline-flex h-9 items-center rounded-full bg-ink px-4 text-[13px] font-semibold text-bg" %>
+</div>
+
+<%# 朝 %>
+<section id="morning" class="mt-10">
+  <p class="font-logo text-[13px] font-medium tracking-[0.27em] text-accent">MORNING</p>
+  <div class="flex items-baseline justify-between border-b border-ink pb-3">
+    <h2 class="text-lg font-bold">朝</h2>
+    <%# TODO①: 商品数 %>
+    <span class="text-[13px] text-sub"><%= @morning_products.size %>品</span>
+  </div>
+
+  <%# TODO②: 0件なら _empty.html.erb、1件以上なら下の <ul> を表示 %>
+  <% if @morning_products._empty %>
+   <%= render "empty" %>
+  <% else %>
+  <ul>
+    <%# TODO③: 商品の数だけ <li> を繰り返す %>
+    <%= @morning_products.each do |morning| %>
+    <li class="border-b border-line py-3 last:border-b-0">
+      <%# TODO④: 種類の名前 %>
+      <p class="text-[11px] text-sub">化粧水</p>
+      <%# TODO⑤: 商品名 %>
+      <p class="text-[15px] font-semibold break-words">サンプル商品</p>
+      <%# TODO⑥: 使う目的の数だけ <span> を繰り返す（0件なら <div> ごと出さない） %>
+      <div class="mt-1.5 flex flex-wrap gap-1.5">
+        <span class="rounded-full border border-ink px-2.5 py-0.5 text-[11px]">保湿</span>
+      </div>
+    </li>
+    <%end%>
+  </ul>
+  <%end%>
+</section>
+
+<%# 夜：TODOは朝と同じ %>
+<section id="night" class="mt-10">
+  <p class="font-logo text-[13px] font-medium tracking-[0.27em] text-accent">NIGHT</p>
+  <div class="flex items-baseline justify-between border-b border-ink pb-3">
+    <h2 class="text-lg font-bold">夜</h2>
+    <span class="text-[13px] text-sub">1品</span>
+  </div>
+
+  <ul>
+    <li class="border-b border-line py-3 last:border-b-0">
+      <p class="text-[11px] text-sub">乳液</p>
+      <p class="text-[15px] font-semibold break-words">サンプル商品</p>
+      <div class="mt-1.5 flex flex-wrap gap-1.5">
+        <span class="rounded-full border border-ink px-2.5 py-0.5 text-[11px]">乾燥</span>
+      </div>
+    </li>
+  </ul>
+</section>
+
+<%# 週◯回：TODOは朝と同じ %>
+<section id="weekly" class="mt-10">
+  <p class="font-logo text-[13px] font-medium tracking-[0.27em] text-accent">WEEKLY</p>
+  <div class="flex items-baseline justify-between border-b border-ink pb-3">
+    <h2 class="text-lg font-bold">週◯回</h2>
+    <span class="text-[13px] text-sub">1品</span>
+  </div>
+
+  <ul>
+    <li class="border-b border-line py-3 last:border-b-0">
+      <%# TODO⑦: 種類の名前と、週の目安の回数 %>
+      <p class="text-[11px] text-sub">パック ・ 目安 週2回</p>
+      <p class="text-[15px] font-semibold break-words">サンプル商品</p>
+      <div class="mt-1.5 flex flex-wrap gap-1.5">
+        <span class="rounded-full border border-ink px-2.5 py-0.5 text-[11px]">毛穴</span>
+      </div>
+    </li>
+  </ul>
+</section>
+
+<%# 肌の調子：TODOは朝と同じ %>
+<section id="condition" class="mt-10">
+  <p class="font-logo text-[13px] font-medium tracking-[0.27em] text-accent">AS NEEDED</p>
+  <div class="flex items-baseline justify-between border-b border-ink pb-3">
+    <h2 class="text-lg font-bold">肌の調子</h2>
+    <span class="text-[13px] text-sub">1品</span>
+  </div>
+
+  <ul>
+    <li class="border-b border-line py-3 last:border-b-0">
+      <p class="text-[11px] text-sub">美容液</p>
+      <p class="text-[15px] font-semibold break-words">サンプル商品</p>
+      <div class="mt-1.5 flex flex-wrap gap-1.5">
+        <span class="rounded-full border border-ink px-2.5 py-0.5 text-[11px]">ニキビ</span>
+      </div>
+    </li>
+  </ul>
 </section>
