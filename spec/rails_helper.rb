@@ -37,6 +37,18 @@ end
 RSpec.configure do |config|
   # リクエストスペックで Devise の sign_in を使えるようにする
   config.include Devise::Test::IntegrationHelpers, type: :request
+  # システムスペックでも sign_in を使えるようにする
+  config.include Devise::Test::IntegrationHelpers, type: :system
+
+  # システムスペックは、画面を出さない（ヘッドレスの）Chrome で動かす
+  config.before(type: :system) do
+    driven_by :selenium, using: :headless_chrome, screen_size: [ 1400, 1400 ] do |options|
+      # Docker の中では root で動くため、サンドボックスを切らないと Chrome が起動しない
+      options.add_argument("--no-sandbox")
+      # Docker の共有メモリ（/dev/shm）は小さく、Chrome が落ちることがあるので使わない
+      options.add_argument("--disable-dev-shm-usage")
+    end
+  end
 
   # Remove this line if you're not using ActiveRecord or ActiveRecord fixtures
   config.fixture_paths = [

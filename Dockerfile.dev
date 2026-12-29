@@ -19,6 +19,13 @@ RUN apt-get update -qq \
 
 RUN apt-get update -qq && apt-get install -y build-essential libpq-dev nodejs yarn vim
 
+# システムスペック用のブラウザ（本番用の Dockerfile には入れない）
+# - chromium / chromium-driver: ブラウザ本体と、selenium から操作するためのドライバー
+# - fonts-noto-cjk: スクリーンショットの日本語が□になるのを防ぐフォント
+RUN apt-get update -qq && apt-get install -y --no-install-recommends chromium chromium-driver fonts-noto-cjk
+# selenium が使うドライバーの場所（指定しないと、selenium が自分で探したりダウンロードしたりする）
+ENV SE_CHROMEDRIVER=/usr/bin/chromedriver
+
 # アプリケーションディレクトリの作成
 RUN mkdir /myapp
 WORKDIR /myapp
