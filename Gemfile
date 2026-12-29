@@ -81,6 +81,8 @@ end
 
 group :test do
   # Use system testing [https://guides.rubyonrails.org/testing.html#system-testing]
-  gem "capybara"
+  # Chrome 158 以降で、テスト後の後片付け（reset!）が失敗する問題の修正版
+  # 3.40.0 より新しい版が出たら、通常の指定（gem "capybara"）に戻す
+  gem "capybara", github: "teamcapybara/capybara", ref: "0a1a87bbcee0b1380e3aa547cabc062e35946fdb"
   gem "selenium-webdriver"
 end
