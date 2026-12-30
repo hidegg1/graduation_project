@@ -1,0 +1,71 @@
+<section class="pt-2">
+  <p class="text-xs text-sub"><%= @product.category.name %></p>
+  <h1 class="mt-1 text-[22px] leading-normal font-bold break-words"><%= @product.name %></h1>
+  <div class="mt-3 h-px w-8 bg-accent"></div>
+</section>
+
+<%# 空の任意項目は、行ごと出さない %>
+<dl class="mt-6">
+  <%= render "detail_row", label: Product.human_attribute_name(:category) do %>
+    <%= @product.category.name %>
+  <% end %>
+
+  <%= render "detail_row", label: Product.human_attribute_name(:usage_pattern) do %>
+    <%= t("enums.usage_pattern.#{@product.usage_pattern}") %>
+  <% end %>
+
+  <%# 使う時間は「毎日」、週の回数は「週◯回」のときだけ値がある %>
+  <% if @product.daily? %>
+    <%= render "detail_row", label: "使う時間" do %>
+      <%= usage_time_text(@product) %>
+    <% end %>
+  <% end %>
+
+  <% if @product.weekly? %>
+    <%= render "detail_row", label: Product.human_attribute_name(:weekly_count) do %>
+      <%= @product.weekly_count %>回
+    <% end %>
+  <% end %>
+
+  <% if @product.care_purposes.present? %>
+    <%= render "detail_row", label: Product.human_attribute_name(:care_purposes) do %>
+      <div class="flex flex-wrap gap-1.5">
+        <% @product.care_purposes.each do |care_purpose| %>
+          <span class="rounded-full border border-ink px-2.5 py-0.5 text-[11px] leading-normal"><%= care_purpose.name %></span>
+        <% end %>
+      </div>
+    <% end %>
+  <% end %>
+
+  <%# whitespace-pre-line：入力した改行を、そのまま改行として見せる %>
+  <% if @product.ingredients.present? %>
+    <%= render "detail_row", label: Product.human_attribute_name(:ingredients) do %>
+      <p class="whitespace-pre-line"><%= @product.ingredients %></p>
+    <% end %>
+  <% end %>
+
+  <%# 外部サイトなので別のタブで開く。noopener noreferrer：開いた先のページに、元のページの情報を渡さない %>
+  <% if @product.reference_url.present? %>
+    <%= render "detail_row", label: Product.human_attribute_name(:reference_url) do %>
+      <%= link_to @product.reference_url, @product.reference_url, target: "_blank", rel: "noopener noreferrer",
+            class: "break-all underline decoration-[0.5px] underline-offset-4" %>
+    <% end %>
+  <% end %>
+
+  <% if @product.started_on.present? %>
+    <%= render "detail_row", label: Product.human_attribute_name(:started_on) do %>
+      <%= l @product.started_on %>
+    <% end %>
+  <% end %>
+
+  <% if @product.memo.present? %>
+    <%= render "detail_row", label: Product.human_attribute_name(:memo) do %>
+      <p class="whitespace-pre-line"><%= @product.memo %></p>
+    <% end %>
+  <% end %>
+</dl>
+
+<p class="mt-10 text-center">
+  <%= link_to "ルーティンに戻る", routine_path(anchor: routine_section_id(@product)),
+        class: "text-[13px] text-sub underline decoration-[0.5px] underline-offset-4" %>
+</p>

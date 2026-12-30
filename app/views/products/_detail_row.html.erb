@@ -1,0 +1,5 @@
+<%# 商品詳細の1行（左に項目名、右に値）。値は、呼び出し側の do〜end の中身が yield の位置に入る %>
+<div class="flex gap-4 border-b border-line py-3">
+  <dt class="w-21 shrink-0 text-[13px] leading-6 text-sub"><%= label %></dt>
+  <dd class="min-w-0 flex-1 text-[15px] leading-6 break-words"><%= yield %></dd>
+</div>

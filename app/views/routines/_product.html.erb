@@ -1,12 +1,16 @@
-<%# 商品1件の行（4欄で共通） %>
-<li class="border-b border-line py-3 last:border-b-0">
+<%# 商品1件の行（4欄で共通）。行のどこを押しても詳細画面に移動する %>
+<%# relative：商品名のリンクの after:absolute を、この行の大きさに合わせるための基準 %>
+<li class="relative border-b border-line py-3 pr-8 last:border-b-0">
   <p class="text-[11px] text-sub">
     <%= product.category.name %>
     <% if product.weekly? %>
       ・ 目安 週<%= product.weekly_count %>回
     <% end %>
   </p>
-  <p class="text-[15px] font-semibold break-words"><%= product.name %></p>
+  <p class="text-[15px] font-semibold break-words">
+    <%# after:absolute after:inset-0：リンクの押せる範囲を、透明な ::after で行全体に広げる %>
+    <%= link_to product.name, product_path(product), class: "after:absolute after:inset-0" %>
+  </p>
   <% if product.care_purposes.any? %>
     <div class="mt-1.5 flex flex-wrap gap-1.5">
       <% product.care_purposes.each do |care_purpose| %>
@@ -14,4 +18,9 @@
       <% end %>
     </div>
   <% end %>
+  <%# 右端の「＞」（飾りなので、読み上げの対象から外す）。pointer-events-none：上に重なっても、下のリンクを押せるようにする %>
+  <svg class="pointer-events-none absolute top-1/2 right-1 -translate-y-1/2 text-sub" width="7" height="12" viewBox="0 0 7 12"
+       fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <path d="M1 1 L6 6 L1 11" />
+  </svg>
 </li>
