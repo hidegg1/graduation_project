@@ -16,6 +16,11 @@ class ProductsController < ApplicationController
     end
   end
 
+  # 自分の商品の中から探す（他人の商品のIDなら見つからず、404になる）
+  def show
+    @product = current_user.products.find(params[:id])
+  end
+
   private
 
   def product_params
