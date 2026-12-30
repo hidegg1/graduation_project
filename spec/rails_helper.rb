@@ -35,6 +35,9 @@ rescue ActiveRecord::PendingMigrationError => e
   abort e.to_s.strip
 end
 RSpec.configure do |config|
+  # FactoryBot.create を create と短く書けるようにする（build なども同じ）
+  config.include FactoryBot::Syntax::Methods
+
   # リクエストスペックで Devise の sign_in を使えるようにする
   config.include Devise::Test::IntegrationHelpers, type: :request
   # システムスペックでも sign_in を使えるようにする

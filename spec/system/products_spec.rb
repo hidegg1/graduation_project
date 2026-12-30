@@ -1,11 +1,14 @@
 require "rails_helper"
 
 RSpec.describe "商品", type: :system do
+  let(:user) { create(:user) }
+
+  before { sign_in user }
+
   describe "登録" do
     it "登録した商品がルーティン画面の朝と夜の欄に表示される" do
       # 準備
-      FactoryBot.create(:category, name: "化粧水")
-      sign_in FactoryBot.create(:user)
+      create(:category, name: "化粧水")
 
       # 操作
       visit routine_path
@@ -22,8 +25,7 @@ RSpec.describe "商品", type: :system do
 
     it "商品名が未入力の場合、登録できない" do
       # 準備
-      FactoryBot.create(:category, name: "化粧水")
-      sign_in FactoryBot.create(:user)
+      create(:category, name: "化粧水")
 
       # 操作（商品名だけ入力しない）
       visit routine_path
@@ -38,8 +40,7 @@ RSpec.describe "商品", type: :system do
 
     it "使い方の初期値が「週◯回」の種類を選ぶと、週の回数が自動で入る" do
       # 準備
-      FactoryBot.create(:category, :weekly, name: "パック")
-      sign_in FactoryBot.create(:user)
+      create(:category, :weekly, name: "パック")
 
       # 操作
       visit new_product_path
