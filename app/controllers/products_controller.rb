@@ -1,7 +1,7 @@
 class ProductsController < ApplicationController
   before_action :authenticate_user!
-  # フォームの選択肢（種類・使う目的）。create で保存に失敗して render :new するときにも必要なので、両方で読み込む
-  before_action :set_form_options, only: %i[new create]
+  # フォームの選択肢（種類・使う目的）。create で保存に失敗して renderで再表示するときにも必要
+  before_action :set_form_options, only: %i[new create edit update]
 
   def new
     @product = Product.new
@@ -19,6 +19,19 @@ class ProductsController < ApplicationController
   # 自分の商品の中から探す（他人の商品のIDなら見つからず、404になる）
   def show
     @product = current_user.products.find(params[:id])
+  end
+
+  def edit
+    @product = current_user.products.find(params[:id])
+  end
+
+  def update
+    @product = current_user.products.find(params[:id])
+    if @product.update(product_params)
+      redirect_to product_path(@product), notice: "商品を更新しました"
+    else
+      render :edit, status: :unprocessable_entity
+    end
   end
 
   private

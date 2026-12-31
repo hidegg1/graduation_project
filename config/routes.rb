@@ -14,5 +14,5 @@ Rails.application.routes.draw do
   root "tops#index"
 
   resource :routine, only: :show
-  resources :products, only: %i[new create show]
+  resources :products, only: %i[new create show edit update]
 end

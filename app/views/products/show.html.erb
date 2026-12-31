@@ -65,6 +65,9 @@
   <% end %>
 </dl>
 
+<%= link_to "編集する", edit_product_path(@product),
+      class: "mt-9 flex h-13 items-center justify-center rounded-xs bg-ink text-[15px] font-bold tracking-wider text-bg" %>
+
 <p class="mt-10 text-center">
   <%= link_to "ルーティンに戻る", routine_path(anchor: routine_section_id(@product)),
         class: "text-[13px] text-sub underline decoration-[0.5px] underline-offset-4" %>
