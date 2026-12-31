@@ -1,0 +1,11 @@
+<section class="pt-2">
+  <h1 class="text-[22px] leading-normal font-bold">商品を編集</h1>
+</section>
+
+<%# 入力欄は登録画面（new）でも使うので、パーシャルに分けている %>
+<%= render partial: "form", locals: { product: @product, categories: @categories, care_purposes: @care_purposes } %>
+
+<p class="mt-6 text-center">
+  <%= link_to "詳細に戻る", product_path(@product),
+        class: "text-[13px] text-sub underline decoration-[0.5px] underline-offset-4" %>
+</p>
