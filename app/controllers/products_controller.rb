@@ -34,6 +34,12 @@ class ProductsController < ApplicationController
     end
   end
 
+  def destroy
+    product = current_user.products.find(params[:id])
+    product.destroy!
+    redirect_to routine_path, notice: "商品を削除しました", status: :see_other
+  end
+
   private
 
   def product_params
