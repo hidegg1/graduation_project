@@ -68,7 +68,6 @@
 <%= link_to "編集する", edit_product_path(@product),
       class: "mt-9 flex h-13 items-center justify-center rounded-xs bg-ink text-[15px] font-bold tracking-wider text-bg" %>
 
-<%# 削除はDELETEのため、link_toではなくbutton_to。turbo_confirm：送信の前に確認を出し、キャンセルなら送らない %>
 <%= button_to "削除する", product_path(@product), method: :delete,
       form: { data: { turbo_confirm: "「#{@product.name}」を削除しますか？" } },
       class: "mt-4 flex h-13 w-full cursor-pointer items-center justify-center rounded-xs border border-sub bg-bg text-[15px] font-semibold tracking-wider text-sub" %>
