@@ -178,4 +178,23 @@ RSpec.describe "商品", type: :system do
       expect(product.reload.name).to eq("テスト化粧水") # DBの値が変わっていないこと
     end
   end
+
+  describe "削除" do
+    let!(:product) do
+      user.products.create!(name: "テスト化粧水", category: create(:category, name: "化粧水"),
+                            usage_pattern: :daily, use_morning: true)
+    end
+
+    it "確認ダイアログでOKを押すと、商品が削除されてルーティン画面に表示されなくなる", :aggregate_failures do
+      # 操作
+      visit product_path(product)
+      accept_confirm("「テスト化粧水」を削除しますか？") { click_button "削除する" }
+
+      # 確認
+      expect(page).to have_content("商品を削除しました")
+      expect(page).to have_current_path(routine_path)
+      within("#morning") { expect(page).to have_no_content("テスト化粧水") }
+      expect(Product.exists?(product.id)).to be(false) # DBからも消えていること
+    end
+  end
 end
