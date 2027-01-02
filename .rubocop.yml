@@ -15,3 +15,8 @@ RSpec/ExampleLength:
 # describe/contextの入れ子の深さ（標準は3）
 RSpec/NestedGroups:
   Max: 4
+
+# contextの名前：日本語で「〜の場合」と書くのを許可（標準は when / with / without で始まる英語だけ）
+RSpec/ContextWording:
+  AllowedPatterns:
+    - 場合$
