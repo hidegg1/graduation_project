@@ -51,4 +51,93 @@ RSpec.describe "商品", type: :system do
       expect(page).to have_select("週の回数", selected: "2回")
     end
   end
+
+  describe "商品詳細" do
+    context "使い方：毎日、使う時間の入力の場合" do
+      before do
+        # 準備
+        create(:category, name: "化粧水")
+        create(:care_purpose, name: "保湿")
+
+        # 操作（全ての項目を入力して登録し、ルーティン画面から詳細画面を開く）
+        visit routine_path
+        click_link "＋ 商品を追加"
+        fill_in "商品名", with: "テスト化粧水"
+        select "化粧水", from: "種類" # 使い方「毎日」と、朝・夜のチェックが自動で入る
+        check "保湿", allow_label_click: true
+        fill_in "成分（任意）", with: "ナイアシンアミド"
+        fill_in "参考にした投稿のURL（任意）", with: "https://example.com/posts/1"
+        fill_in "使い始めた日（任意）", with: Date.new(2026, 12, 1)
+        fill_in "メモ（任意）", with: "テストメモ"
+        click_button "登録する"
+
+        # 朝と夜の両方に同じ商品が出るので、朝の欄に絞ってクリックする
+        within("#morning") { click_link "テスト化粧水" }
+      end
+
+      # aggregate_failures：途中の確認が失敗しても最後まで実行し、失敗した項目をまとめて表示する
+      it "全ての入力値が正しく表示されてること", :aggregate_failures do
+        # 確認
+        expect(page).to have_css("h1", text: "テスト化粧水")
+        expect(page).to have_current_path(product_path(user.products.last))
+
+        within("dl") do
+          expect(page).to have_content("種類\n化粧水")
+          expect(page).to have_content("使い方\n毎日")
+          expect(page).to have_content("使う時間\n朝・夜")
+          expect(page).to have_content("使う目的\n保湿")
+          expect(page).to have_content("成分\nナイアシンアミド")
+          expect(page).to have_link("https://example.com/posts/1", href: "https://example.com/posts/1")
+          expect(page).to have_content("使い始めた日\n#{I18n.l(Date.new(2026, 12, 1))}")
+          expect(page).to have_content("メモ\nテストメモ")
+        end
+      end
+    end
+
+    context "使い方：週◯回、週の回数の入力の場合" do
+      before do
+        # 準備
+        create(:category, name: "パック")
+        create(:care_purpose, name: "保湿")
+        create(:care_purpose, name: "赤み") # 選ばない目的（詳細画面に出ないことを確認する）
+
+        # 操作（全ての項目を入力して登録し、ルーティン画面から詳細画面を開く）
+        visit routine_path
+        click_link "＋ 商品を追加"
+        fill_in "商品名", with: "CICAパック"
+        select "パック", from: "種類"
+        select "週◯回", from: "使い方" # 「週の回数」の欄が表示される
+        select "3回", from: "週の回数"
+        check "保湿", allow_label_click: true
+        check "赤み", allow_label_click: true
+        fill_in "成分（任意）", with: "ナイアシンアミド"
+        fill_in "参考にした投稿のURL（任意）", with: "https://example.com/posts/1"
+        fill_in "使い始めた日（任意）", with: Date.new(2026, 12, 1)
+        fill_in "メモ（任意）", with: "テストメモ"
+        click_button "登録する"
+
+        # 「週◯回」の商品は、週◯回の欄に出る
+        within("#weekly") { click_link "CICAパック" }
+      end
+
+      it "全ての入力値が正しく表示されてること", :aggregate_failures do
+        # 確認
+        expect(page).to have_css("h1", text: "CICAパック")
+        expect(page).to have_current_path(product_path(user.products.last))
+
+        within("dl") do
+          expect(page).to have_content("種類\nパック")
+          expect(page).to have_content("使い方\n週◯回")
+          expect(page).to have_content("週の回数\n3回")
+          expect(page).to have_no_content("使う時間") # 「毎日」のときだけ出る行
+          expect(page).to have_content("使う目的\n保湿")
+          expect(page).to have_content("赤み")
+          expect(page).to have_content("成分\nナイアシンアミド")
+          expect(page).to have_link("https://example.com/posts/1", href: "https://example.com/posts/1")
+          expect(page).to have_content("使い始めた日\n#{I18n.l(Date.new(2026, 12, 1))}")
+          expect(page).to have_content("メモ\nテストメモ")
+        end
+      end
+    end
+  end
 end
