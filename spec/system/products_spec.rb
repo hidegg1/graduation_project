@@ -140,4 +140,42 @@ RSpec.describe "商品", type: :system do
       end
     end
   end
+
+  describe "編集" do
+    # 編集の対象になる商品。登録画面の操作は「登録」でテスト済みなので、DBに直接作る
+    let!(:product) do
+      user.products.create!(name: "テスト化粧水", category: create(:category, name: "化粧水"),
+                            usage_pattern: :daily, use_morning: true, memo: "変更前のメモ")
+    end
+
+    it "変更した内容が詳細画面に表示され、変更していない項目はそのまま残る", :aggregate_failures do
+      # 操作
+      visit product_path(product)
+      click_link "編集する"
+      fill_in "商品名", with: "変更後の化粧水"
+      fill_in "メモ（任意）", with: "変更後のメモ"
+      click_button "更新する"
+
+      # 確認
+      expect(page).to have_content("商品を更新しました")
+      expect(page).to have_current_path(product_path(product))
+      expect(page).to have_css("h1", text: "変更後の化粧水")
+      within("dl") do
+        expect(page).to have_content("メモ\n変更後のメモ")
+        expect(page).to have_content("種類\n化粧水")
+        expect(page).to have_content("使う時間\n朝")
+      end
+    end
+
+    it "商品名を空にした場合、更新できない", :aggregate_failures do
+      # 操作
+      visit edit_product_path(product)
+      fill_in "商品名", with: ""
+      click_button "更新する"
+
+      # 確認
+      expect(page).to have_content("商品名を入力してください")
+      expect(product.reload.name).to eq("テスト化粧水") # DBの値が変わっていないこと
+    end
+  end
 end
